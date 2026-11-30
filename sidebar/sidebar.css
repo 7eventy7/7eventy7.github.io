@@ -3,7 +3,8 @@
    Without them it falls back to the host's --accent, --color-panel,
    --color-text-primary and --font-subtitle, then to built-in defaults. */
 
-.sidebar {
+.sidebar,
+.sidebar-toggle {
   --_accent: var(--sb-accent, var(--accent, #c983d7));
   --_panel: var(--sb-panel, var(--color-panel, #222226));
   --_text: var(--sb-text, var(--color-text-primary, #ffffff));
@@ -162,9 +163,10 @@
   .sidebar-toggle {
     display: grid;
     place-items: center;
-    position: absolute;
-    left: 100%;
-    bottom: calc(100% + 4.5rem);
+    position: fixed;
+    left: 0;
+    top: calc(50% - var(--_nav-h, 0px) / 2 - 4.5rem - 56px);
+    z-index: 31;
     width: 22px;
     height: 56px;
     padding: 0;
@@ -199,7 +201,7 @@
     transition: transform 0.4s var(--_ease-out);
   }
 
-  .sidebar.is-open .sidebar-arrow {
+  .sidebar-toggle[aria-expanded="true"] .sidebar-arrow {
     margin-left: 3px;
     transform: rotate(-135deg);
   }

@@ -57,8 +57,19 @@
     btn.addEventListener("click", function () {
       set(!nav.classList.contains("is-open"));
     });
+    function measure() {
+      btn.style.setProperty("--_nav-h", nav.offsetHeight + "px");
+      // Theme variables are scoped to .sidebar, which the toggle no longer lives in.
+      var cs = getComputedStyle(nav);
+      ["--_accent", "--_panel", "--_text"].forEach(function (name) {
+        btn.style.setProperty(name, cs.getPropertyValue(name));
+      });
+    }
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
     document.addEventListener("click", function (e) {
-      if (nav.classList.contains("is-open") && !nav.contains(e.target)) set(false);
+      if (nav.classList.contains("is-open") && !nav.contains(e.target) && !btn.contains(e.target)) set(false);
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("is-open")) set(false);
@@ -84,9 +95,9 @@
       nav.appendChild(set);
     });
 
-    nav.appendChild(buildToggle(nav));
-
     if (nav !== target) target.appendChild(nav);
+    // Lives outside the sliding/transformed nav so it stays pinned to the viewport edge.
+    document.body.appendChild(buildToggle(nav));
     return nav;
   }
 
