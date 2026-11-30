@@ -164,10 +164,9 @@
     place-items: center;
     position: absolute;
     left: 100%;
-    top: 50%;
+    bottom: calc(100% + 4.5rem);
     width: 22px;
     height: 56px;
-    margin-top: -28px;
     padding: 0;
     border: 1px solid color-mix(in srgb, var(--_accent) 50%, transparent);
     border-left: 0;
